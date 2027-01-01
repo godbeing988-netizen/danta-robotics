@@ -1,0 +1,45 @@
+# Bhramasheel Robotics — robots.txt
+# Crawlers: this file.  AI / LLMs: /llms.txt  ·  Humans: /humans.txt
+
+# --- Search engine crawlers: full access ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# --- AI / LLM crawlers: public pages, so answers about the studio are accurate ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# --- Everyone else: public pages only, no bulk media pulls ---
+User-agent: *
+Allow: /
+Disallow: /media/
+Crawl-delay: 2
+
+Sitemap: https://bhramasheel-robotics.pages.dev/sitemap.xml

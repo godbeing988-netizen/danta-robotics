@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bhramasheel-robotics.pages.dev/sitemap.xml

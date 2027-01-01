@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search — Bhramasheel Robotics</title>
+<meta name="description" content="Search the Bhramasheel Robotics site: projects, awards, research notes and studio information.">
+<link rel="canonical" href="https://bhramasheel-robotics.pages.dev/search">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="emblem.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Montserrat+Alternates:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap site-bar">
+  <a class="brand" href="/" aria-label="Bhramasheel Robotics home">
+    <img src="emblem.webp" alt="Bhramasheel Robotics emblem" width="34" height="34">
+    <span class="brand-word">Bhramasheel <span>Robotics</span></span>
+  </a>
+  <nav class="site-nav" aria-label="Sections"><a href="/#projects">Projects</a><a href="/#research">Research</a><a href="/#about">About</a></nav>
+</div></header>
+<main>
+<section><div class="wrap">
+  <div class="sec-head"><h2>Search</h2><p>Projects, awards and research notes.</p></div>
+  <label class="sr" for="q">Search term</label>
+  <input id="q" type="search" placeholder="Try: robot, watch, servo, gesture, award" autocomplete="off"
+    style="width:100%;max-width:560px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);font:500 15px Montserrat,sans-serif;color:var(--ink);background:#fff">
+  <div id="out" class="notes" style="margin-top:22px" aria-live="polite"></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap foot-row"><span>© <span id="yr">2026</span> Bhramasheel Robotics</span><span><a href="/">Home</a></span></div></footer>
+<script src="app.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

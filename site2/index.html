@@ -1,0 +1,87 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bhramasheel Robotics</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Montserrat+Alternates:wght@600;700&display=swap" rel="stylesheet"><meta name="description" content="Bhramasheel Robotics is an independent robotics research and development studio founded by Rab Bansal, working on wearable devices, motion control, gesture interfaces and legged robots."><link rel="canonical" href="https://bhramasheel-robotics.pages.dev/"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0A1B44">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0A1B44;color:#EAF2FF;font:14px Montserrat}canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}header,nav,footer,a,button{display:flex;align-items:center}header,footer{position:absolute;width:100%;justify-content:space-between;padding:0 5vw;height:12svh}a,button{color:inherit;background:none;border:none;text-decoration:none;cursor:pointer;gap:12px}nav{gap:3vw}nav a,button,small,.cta,footer{font:11px Montserrat;letter-spacing:2px;text-transform:uppercase}nav a{padding:11px 0;color:#ccc6bb}nav a:hover,nav .active,button:hover,small,em{color:#efbe70}nav .active{border-bottom:1px solid}b{font:600 16px "Montserrat Alternates";letter-spacing:3px}b span{display:block;font:9px Montserrat;letter-spacing:6px;margin-top:5px}main{position:absolute;top:64%;width:100%;text-align:center}h1{font:normal clamp(36px,5vw,92px)/1.05 "Montserrat Alternates";margin:2vh 0 3.5vh;letter-spacing:-.045em}em{font-weight:400}.cta{margin:auto;width:fit-content;border:1px solid #c69656;padding:15px 23px;color:#ffdb99;gap:25px;background:#130f0980}.cta:hover{background:#edc182;color:black}footer{bottom:0;height:9svh;color:#ccc1ae}button{padding:8px 0}i{font:22px Montserrat;color:#ecc27e}section{max-width:740px;margin:auto;padding:21vh 24px 80px}article{padding:20px 0;border-top:1px solid #99744066}h2{font:28px "Montserrat Alternates";margin:0 0 12px}p{font:17px/1.6 Montserrat;color:#ccc5b9;margin:0}body.inner canvas{opacity:.24}body.inner main,body.inner footer{display:none}body.intro main,body.intro header{opacity:0;pointer-events:none}main,header{transition:opacity .55s}small{letter-spacing:4px}
+@media(max-width:680px){header{flex-direction:column;justify-content:start;gap:12px;padding-top:18px}nav{gap:6vw}nav a,footer,button{font-size:9px;letter-spacing:1px}small{font-size:9px;letter-spacing:2px}h1{font-size:10vw}main{top:61%;padding:0 10px}section{padding-top:155px}}@media(max-height:560px){main{top:56%}h1{font-size:7vh}.cta{padding:9px}footer{height:12vh}header{height:16vh}}
+</style>
+<link rel="stylesheet" href="cinema.css"><link rel="icon" href="emblem.webp"><canvas></canvas>
+<header><a href="./"><span class="brand"><img src="emblem.webp" alt=""></span><b>BHRAMASHEEL<span>ROBOTICS</span></b></a><nav><a href="./">Home</a><a href='/projects'>Projects</a><a href='/research'>Research</a><a href='/about'>About</a></nav></header>
+<main><small>Robotics &nbsp; / &nbsp; Research & Development</small><h1>Engineering Beyond <em>Mortality</em></h1><a class='cta' href='/projects'>Explore projects <span>⟶</span></a></main>
+<div id="splash"><img src="emblem.webp" alt="Bhramasheel Robotics"></div><footer><button id="play"><i>↻</i> Replay intro</button><div class="tools"><button id="motion">Ⅱ &nbsp; Pause motion</button></div></footer><script src="space.js"></script>
+<script>
+const pages={
+projects:['Projects',['S.H.E.R.P.A.','A compact smartwatch prototype built around the ESP32-C3. The current rebuild brings time, compass direction and environmental readings to a 0.96-inch OLED.'],['Humanoid platform','An eight-servo concept for studying coordinated motion. The first design pairs an ESP32-S3 with joints at the shoulders, elbows, hips and knees.'],['Air mouse','A gesture controller that translates wrist movement into cursor motion using an MPU6050 motion sensor and an ESP8266.']],
+research:['Research',['Motion control','How can eight servos move together without abrupt starts and stops? The humanoid project explores joint timing and gradual changes in position.'],['Wearable sensing','The S.H.E.R.P.A. rebuild explores how to fit several sensors on one shared bus and make their readings legible on a tiny screen.'],['Human–machine interaction','The air mouse explores a practical trade-off. Filtering hand tremor steadies the cursor, but too much filtering makes it feel slow.']],
+about:['About the studio',['Bhramasheel Robotics','Founded by Rab Bansal, Bhramasheel Robotics is an independent robotics R&D studio exploring wearable devices, motion control and gesture interfaces.'],['Rab Bansal','Rab began building robots in Class 11. He won first place at a zonal robotics competition and led his team to second runner-up at Robotica 2026 at VIT Chennai.'],['The Brahmashira Astra','The rotating gold form on our homepage reimagines a mythological astra as a precision assembly of four blades around a luminous core.']]}
+let key=location.pathname.split('/').pop().split('.')[0],page=pages[key]
+document.querySelectorAll('nav a')[[ '',...Object.keys(pages)].indexOf(page?key:'')].className='active'
+if(page){document.body.className='inner';document.title=page[0]+' | Bhramasheel Robotics';document.body.insertAdjacentHTML('beforeend','<section><small>Bhramasheel Robotics</small><h1>'+page[0]+'</h1>'+page.slice(1).map(([h,p])=>'<article><h2>'+h+'</h2><p>'+p+'</p></article>').join('')+'</section>')}
+const c=document.querySelector('canvas'),g=c.getContext('2d'),{sin,cos,PI,random:R}=Math
+let w,h,d,scale,t=0,last=0,paused=!!page||matchMedia('(prefers-reduced-motion: reduce)').matches,start=0
+function size(){w=innerWidth;h=innerHeight;d=Math.min(devicePixelRatio,1.6);c.width=w*d;c.height=h*d;scale=Math.min(w/910,h/940);draw()}
+function glow(x,y,r,k){let a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,'rgba(191,228,255,'+k+')');a.addColorStop(.12,'rgba(56,189,248,'+k*.64+')');a.addColorStop(1,'#0D3BFF00');g.fillStyle=a;g.fillRect(x-r,y-r,2*r,2*r)}
+let stars=Array.from({length:2300},()=>[R(),R(),R()**4,R()*6.28])
+function draw(){
+g.setTransform(d,0,0,d,0,0);let bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#15306B');bg.addColorStop(.45,'#0C1F4C');bg.addColorStop(1,'#060F26');g.fillStyle=bg;g.fillRect(0,0,w,h);px+=(ax-px)*.04;py+=(ay-py)*.04;g.drawImage(sky,-25+px*32,-25+py*32,w+50,h+50)
+let q=start?Math.min(1,(performance.now()-start)/4300):1
+if(q>=1&&start)intro(false)
+q=Math.min(1,q*1.74);let rush=(1-q)**3
+g.translate(px*17+w/2,h*(w<720?.407:.383))
+g.fillStyle='#CFE6FF'
+for(let [x,y,r,a] of stars){g.globalAlpha=.14+r*(.47+.32*sin(t+a));g.fillRect((x-.5)*w,(y-.4)*h,.5+r,.5+r)}
+g.globalAlpha=1;g.translate(0,py*16);g.scale(scale,scale);g.globalCompositeOperation='lighter';glow(0,0,480,.21)
+for(let j=0;j<3;j++){
+g.save();g.rotate([-.26,.31,-.83][j]+.14*sin(t*.4+j));let b=95+55*sin(t*.6+j),u=410-j*54
+g.strokeStyle='#38BDF852';g.lineWidth=.8;g.beginPath();g.ellipse(0,0,u,b,0,0,7);g.stroke()
+g.fillStyle='#38BDF8'
+for(let [x,y,r,a] of stars){let z=a+t*(.18+j*.07),s=(x-.5)*(y**4*275+6),X=(u+s)*cos(z),Y=(b+s*.57)*sin(z);g.globalAlpha=.05+r*.63;g.fillRect(X,Y,1+r*1.6,1+r);if(r>.994)glow(X,Y,10,.65)}
+g.globalAlpha=1;glow(u*cos(t+j),b*sin(t+j),23,.9);g.restore()}
+g.rotate(-.43+.145*sin(t*.54)+py*.24-rush*5);let zoom=1.05+.04*sin(t*.65)+3*Math.exp(-((q-.54)**2)/.009)-rush*.96;g.scale(zoom,zoom);g.translate(-rush*1700,0)
+glow(175,0,152,.65);glow(-285,0,95,.5)
+g.globalCompositeOperation='source-over'
+let faces=[],angle=t*.86+px*1.6+rush*18
+function model(profile,n,offset=0){
+for(let i=0;i<n;i++){let a=angle+i*2*PI/n+offset
+for(let k=1;k<profile.length;k++){
+let P=profile[k-1],Q=profile[k],points=[... [P,Q].map(([x,r])=>[x,r*cos(a),r*sin(a)]),...[Q,P].map(([x,r])=>[x,r*cos(a+2*PI/n),r*sin(a+2*PI/n)])]
+face(points,a+PI/n+k*.21)} }}
+function face(points,a){faces.push([points.reduce((s,p)=>s+p[2],0)/points.length,points,a])}
+model([[-347,0],[-320,14],[-301,7],[-275,13],[-200,8],[65,12],[110,25],[184,16],[347,0]],16)
+for(let x of [-306,-289,-220,-210,-195,-130,-118,-30,-18,45,58,69,82,96,108,121,140,158,175,190]){let r=x>65?28:15;model([[x-5,r*.6],[x-3,r],[x+2,r],[x+5,r*.6]],16)}
+for(let j=0;j<4;j++){
+let a=angle+j*PI/2
+for(let [x,r,len] of [[342,78,277],[-190,46,135],[121,49,110]]){
+let pts=[[x,0,0],[x-len*.78,r*.52,0],[x-len,r,0],[x-len*.86,r*.29,0],[x-len*.65,9,0],[x-len*.69,r*.33,13],[x-len*.69,r*.33,-13]].map(([X,Y,Z])=>[X,Y*cos(a)-Z*sin(a),Y*sin(a)+Z*cos(a)])
+for(let i=0;i<5;i++)for(let m of [5,6])face([pts[i],pts[(i+1)%5],pts[m]],a+i*.77+m*2.6)
+}}
+faces.sort((a,b)=>a[0]-b[0])
+for(let [z,pts,a] of faces){let l=12+55*(.5+.5*cos(a))+27*Math.pow(Math.abs(sin(a*2)),14)
+g.beginPath();for(let [x,y,Z] of pts)g.lineTo(x+Z*.24*sin(t*.67),y+Z*.1);g.closePath();g.fillStyle=pts.length===3?"hsl(214 "+(l>52?19:32)+"% "+l+"%)":"hsl(219 92% "+l+"%)";g.fill();g.strokeStyle='#BFE4FF79';g.lineWidth=.6;g.stroke()}
+g.globalCompositeOperation='lighter';for(let n=0;n<3;n++){g.beginPath();for(let x=-290;x<315;x+=3){let y=sin(x*.018+t*1.6+n*2.095)*32*(1-x*x/110000);g.lineTo(x,y)}g.strokeStyle='#38BDF866';g.lineWidth=1;g.stroke()}for(let x of [342,152,-207,-335]){glow(x,0,56,.78);g.save();g.translate(x,0);g.scale(3,.055);glow(0,0,62,.95);g.restore()}
+if(start)glow(0,0,1200,Math.exp(-((q-.62)**2)/.002))
+g.globalCompositeOperation='source-over'}
+function intro(on){start=on?performance.now():0;document.body.classList.toggle('intro',on);play.innerHTML=on?'Skip intro &nbsp; ⟶':'<i>↻</i> Replay intro'}
+function label(){motion.textContent=paused?'▷  Resume motion':'Ⅱ  Pause motion'}
+play.onclick=()=>{paused=false;label();intro(!start)}
+motion.onclick=()=>{intro(false);paused=!paused;label();draw()}
+function frame(now){if(!paused&&now-last>25){t+=Math.min(.06,(now-last)/1000);last=now;draw()}requestAnimationFrame(frame)}
+if(!paused&&!document.referrer.startsWith(location.origin+'/'))intro(true)
+label();onresize=size;size();if(!page)requestAnimationFrame(frame)
+</script>
+<script src="portfolio.js"></script>
+<audio id="score" src="media/astra.mp3" preload="auto" loop autoplay playsinline></audio>
+<script>
+(()=>{
+ const track=document.getElementById('score')
+ const begin=()=>{
+  if(document.visibilityState==='visible' && track.paused)track.play().catch(()=>{})
+ }
+ for(const event of ['pointerdown','touchend','keydown','click','pageshow'])window.addEventListener(event,begin,{passive:true})
+ document.addEventListener('visibilitychange',()=>document.hidden?track.pause():begin())
+ window.addEventListener('pagehide',()=>track.pause())
+ document.getElementById('play').addEventListener('click',()=>{
+  if(document.body.classList.contains('intro')){track.currentTime=0;begin()}
+ })
+ begin()
+})()
+</script>
+

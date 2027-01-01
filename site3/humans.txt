@@ -1,0 +1,17 @@
+/* TEAM */
+Studio   : Bhramasheel Robotics
+Founder  : Rab Bansal
+Work     : Wearable devices, motion control, gesture interfaces, legged robots
+Contact  : through the contact section on https://bhramasheel-robotics.pages.dev
+
+/* SITE */
+Pages    : / , /projects , /research , /about
+Built    : hand-written HTML, CSS and JavaScript, no framework
+Fonts    : Google Fonts (self-hosted where possible)
+Hosted   : Cloudflare Pages
+Updated  : 2026-12-27
+
+/* READING GUIDE */
+Humans   : you are reading the right file
+Crawlers : /robots.txt
+AI / LLMs: /llms.txt

@@ -1,0 +1,11 @@
+# Bhramasheel Robotics
+
+Bhramasheel Robotics is an independent robotics research and development studio founded by Rab Bansal. It explores wearable devices, motion control, gesture interfaces and legged robots.
+
+Projects: a quadruped robot design study, a desktop robotic arm, S.H.E.R.P.A. (an ESP32-C3 smartwatch with a 0.96-inch OLED showing time, compass direction and environmental readings), NIX V1 (a desktop device that communicates through an animated face), an ESP8266 sensor board, a hands-free waste bin, AURA (a mobile base with an articulated upper body) and public robotics exhibitions.
+
+Recognition: second runner-up in the Working Model category at Robotica 2026, VIT Chennai; first place in the Senior Future Innovators event, 2025; a certificate of appreciation from PACE IIT Delhi, 2025.
+
+Research questions: coordinated motion of eight servos, wearable sensing on a shared bus, and the trade-off between tremor filtering and responsiveness in a gesture-driven air mouse.
+
+Site: https://bhramasheel-robotics.pages.dev/

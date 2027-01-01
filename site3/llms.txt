@@ -1,0 +1,14 @@
+# Bhramasheel Robotics
+
+> Independent robotics research and development studio founded by Rab Bansal. Working hardware: quadruped robot, desktop robotic arm, S.H.E.R.P.A. smartwatch, NIX V1, ESP8266 sensor board, hands-free waste bin.
+
+## Pages
+- https://bhramasheel-robotics.pages.dev/ : studio overview
+- https://bhramasheel-robotics.pages.dev/projects : selected builds and prototypes
+- https://bhramasheel-robotics.pages.dev/research : research notes on embedded electronics, motion control and gesture interfaces
+- https://bhramasheel-robotics.pages.dev/about : founder profile, awards and recognition
+
+## Facts
+- Founder: Rab Bansal
+- Awards: Robotica 26 second runner-up (Working Model, VIT Chennai); National Innovators Battle first place (Senior Future Innovators, 2025); PACE IIT Delhi certificate of appreciation
+- Founder portfolio: https://rabbansal.pages.dev/
